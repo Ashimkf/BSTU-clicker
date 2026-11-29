@@ -1,4 +1,4 @@
-#include "SFML/Graphics.hpp"
+#include "moduls.h"
 int main() {
 
 	sf::RenderWindow window(sf::VideoMode(1000, 800), L"BSTU life");
@@ -59,7 +59,7 @@ int main() {
 					txtBSTU.setFillColor(sf::Color::Red);
 				}
 				if (btnALOWS.getGlobalBounds().contains(cursorPosition)) {
-					txtBSTU.setFillColor(sf::Color::Red);
+					runALOWS(window);
 				}
 				if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
 					txtBSTU.setFillColor(sf::Color::Red);

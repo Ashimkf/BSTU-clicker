@@ -146,10 +146,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ALOWS.cpp" />
+    <ClCompile Include="KAR.cpp" />
+    <ClCompile Include="LINAL.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="OAIP.cpp" />
+    <ClCompile Include="OPI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="gamedata.h" />
+    <ClInclude Include="moduls.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
