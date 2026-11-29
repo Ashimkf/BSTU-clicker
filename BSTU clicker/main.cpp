@@ -47,11 +47,28 @@ int main() {
 	//Главный цикл
 	while (window.isOpen()) {
 		sf::Event event;
-
-		while (window.pollEvent(event)) {
-			if (event.type == sf::Event::Closed) window.close();
-		}
 		sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+		while (window.pollEvent(event)) { //Обработка действий пользователя
+			if (event.type == sf::Event::Closed) window.close();
+			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+				if (btnOPI.getGlobalBounds().contains(cursorPosition)) {
+					txtBSTU.setFillColor(sf::Color::Red);
+				}
+				if (btnKAR.getGlobalBounds().contains(cursorPosition)) {
+					txtBSTU.setFillColor(sf::Color::Red);
+				}
+				if (btnALOWS.getGlobalBounds().contains(cursorPosition)) {
+					txtBSTU.setFillColor(sf::Color::Red);
+				}
+				if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
+					txtBSTU.setFillColor(sf::Color::Red);
+				}
+				if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
+					txtBSTU.setFillColor(sf::Color::Red);
+				}
+			}
+		}
 
 		// Смена цвета границы при наведении
 		if (btnOPI.getGlobalBounds().contains(cursorPosition)) {
