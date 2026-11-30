@@ -56,6 +56,9 @@ int main() {
 	sf::Text txtALOWS(L"АЛОВС", font, 30);
 	txtALOWS.setPosition(500.f - txtALOWS.getGlobalBounds().width / 2.f, 460.f);
 	txtALOWS.setFillColor(sf::Color(255, 140, 35));
+	sf::Text txtOPI(L"OPI", font, 30);
+	txtOPI.setPosition(500.f - txtOPI.getGlobalBounds().width / 2.f, 300.f);
+	txtOPI.setFillColor(sf::Color(255, 140, 35));
 
 	//Главный цикл
 	while (window.isOpen()) {
@@ -66,7 +69,7 @@ int main() {
 			if (event.type == sf::Event::Closed) window.close();
 			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
 				if (btnOPI.getGlobalBounds().contains(cursorPosition)) {
-					txtBSTU.setFillColor(sf::Color::Red);
+					runOPI(window, data);
 				}
 				if (btnKAR.getGlobalBounds().contains(cursorPosition)) {
 					runKAR(window, data);
@@ -117,8 +120,8 @@ int main() {
 
 		//Вывод всего нарисованного на экран
 		window.clear(sf::Color(16, 26, 24));
-
 		window.draw(btnOPI);
+		window.draw(txtOPI);
 		window.draw(btnKAR);
 		window.draw(btnALOWS);
 		window.draw(btnLINAL);
