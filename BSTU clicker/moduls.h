@@ -5,7 +5,7 @@
 #include <cstdlib> 
 #include <ctime>  
 #include "gamedata.h"
-void runOPI();
+void runOPI(sf::RenderWindow& window, GameData& data);
 void runKAR();
 void runALOWS(sf::RenderWindow& window, GameData& data);
 void runOAIP();
