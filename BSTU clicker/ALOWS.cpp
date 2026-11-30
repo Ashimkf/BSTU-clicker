@@ -13,6 +13,30 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     btnClick.setOutlineThickness(4.f);
     btnClick.setOutlineColor(sf::Color(70, 185, 135));
 
+    sf::RectangleShape btnLab1(sf::Vector2f(300.f, 70.f));
+    btnLab1.setPosition(842.f - btnLab1.getGlobalBounds().width / 2.f, 8.f);      //  Кнопка кр 1
+    btnLab1.setFillColor(sf::Color(28, 115, 82));
+    btnLab1.setOutlineThickness(3.f);
+    btnLab1.setOutlineColor(sf::Color(70, 185, 135));
+
+    sf::RectangleShape btnLab2(sf::Vector2f(300.f, 70.f));
+    btnLab2.setPosition(842.f - btnLab2.getGlobalBounds().width / 2.f, 90.f);      //  Кнопка кр 2
+    btnLab2.setFillColor(sf::Color(28, 115, 82));
+    btnLab2.setOutlineThickness(3.f);
+    btnLab2.setOutlineColor(sf::Color(70, 185, 135));
+
+    sf::RectangleShape btnLab3(sf::Vector2f(300.f, 70.f));
+    btnLab3.setPosition(842.f - btnLab3.getGlobalBounds().width / 2.f, 172.f);      //  Кнопка кр 3
+    btnLab3.setFillColor(sf::Color(28, 115, 82));
+    btnLab3.setOutlineThickness(3.f);
+    btnLab3.setOutlineColor(sf::Color(70, 185, 135));
+
+    sf::RectangleShape btnLab4(sf::Vector2f(300.f, 70.f));
+    btnLab4.setPosition(842.f - btnLab4.getGlobalBounds().width / 2.f, 252.f);      //  Кнопка кр 4
+    btnLab4.setFillColor(sf::Color(28, 115, 82));
+    btnLab4.setOutlineThickness(3.f);
+    btnLab4.setOutlineColor(sf::Color(70, 185, 135));
+
     //Загрузка шрифтов
     sf::Font font;
     font.loadFromFile("Montserrat.ttf");
@@ -21,6 +45,22 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     sf::Text txtTraining(L"Готовиться к контрольной", font, 18);
     txtTraining.setPosition(150.f - txtTraining.getGlobalBounds().width / 2.f, 500.f);
     txtTraining.setFillColor(sf::Color(255, 140, 35));
+    
+    sf::Text txtLabor1(L"Контрольная работа №1 ", font, 18);                               // Текст кр 1
+    txtLabor1.setPosition(845.f - txtLabor1.getGlobalBounds().width / 2.f, 30.f);
+    txtLabor1.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtLabor2(L"Контрольная работа №2  ", font, 18);                              // Текст кр 2
+    txtLabor2.setPosition(845.f - txtLabor2.getGlobalBounds().width / 2.f, 115.f);
+    txtLabor2.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtLabor3(L"Контрольная работа №3  ", font, 18);                              // Текст кр 3
+    txtLabor3.setPosition(845.f - txtLabor3.getGlobalBounds().width / 2.f, 195.f);
+    txtLabor3.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtLabor4(L"Контрольная работа №4  ", font, 18);                              // Текст кр 4
+    txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
+    txtLabor4.setFillColor(sf::Color(255, 140, 35));
 
     sf::Text txtCounter(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterAlows) + L"%", font, 18);
     txtCounter.setPosition(500.f - txtCounter.getGlobalBounds().width / 2.f, 60.f);
@@ -50,9 +90,11 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 ft.text.setString(L"+1");
                 ft.text.setCharacterSize(24);
                 ft.text.setFillColor(sf::Color(255, 255, 255, 255));
-                float randomX = static_cast<float>(std::rand() % 61 - 30);
-                ft.text.setPosition(cursorPosition.x + randomX, cursorPosition.y - 20.f);
-                floatingTexts.push_back(ft);
+                if (btnClick.getGlobalBounds().contains(cursorPosition)) {
+                    float randomX = static_cast<float>(std::rand() % 61 - 30);
+                    ft.text.setPosition(cursorPosition.x + randomX, cursorPosition.y - 20.f);
+                    floatingTexts.push_back(ft);
+                }
             }
             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                 return;
@@ -79,8 +121,16 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
         window.clear(sf::Color(16, 26, 24));
         window.draw(btnClick);
         for (const auto& ft : floatingTexts) window.draw(ft.text);
+        window.draw(btnLab1);
+        window.draw(btnLab2);
+        window.draw(btnLab3);
+        window.draw(btnLab4);
         window.draw(txtTraining);
         window.draw(txtCounter);
+        window.draw(txtLabor1);
+        window.draw(txtLabor2);
+        window.draw(txtLabor3);
+        window.draw(txtLabor4);
 
         window.display();
     }
