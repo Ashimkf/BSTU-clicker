@@ -1,6 +1,8 @@
 #include "moduls.h"
 int main() {
 
+	GameData data;
+
 	sf::RenderWindow window(sf::VideoMode(1000, 800), L"BSTU life");
 	window.setFramerateLimit(60);
 
@@ -38,11 +40,16 @@ int main() {
 	//Создание шрифтов
 	sf::Font BSTUL;
 	BSTUL.loadFromFile("9303.ttf");
+	sf::Font font;
+	font.loadFromFile("Montserrat.ttf");
 
 	//Создание текста
 	sf::Text txtBSTU(L"BSTU  LIFE", BSTUL, 50);
 	txtBSTU.setPosition(500.f - txtBSTU.getGlobalBounds().width / 2.f, 100.f);
 	txtBSTU.setFillColor(sf::Color(255, 140, 35));
+	sf::Text txtALOWS(L"АЛОВС", font, 30);
+	txtALOWS.setPosition(500.f - txtALOWS.getGlobalBounds().width / 2.f, 460.f);
+	txtALOWS.setFillColor(sf::Color(255, 140, 35));
 
 	//Главный цикл
 	while (window.isOpen()) {
@@ -59,7 +66,7 @@ int main() {
 					txtBSTU.setFillColor(sf::Color::Red);
 				}
 				if (btnALOWS.getGlobalBounds().contains(cursorPosition)) {
-					runALOWS(window);
+					runALOWS(window, data);
 				}
 				if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
 					txtBSTU.setFillColor(sf::Color::Red);
@@ -111,6 +118,7 @@ int main() {
 		window.draw(btnLINAL);
 		window.draw(btnOAIP);
 		window.draw(txtBSTU);
+		window.draw(txtALOWS);
 
 		window.display();
 	}
