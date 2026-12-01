@@ -1,6 +1,6 @@
 #include "moduls.h"
 void runOPI(sf::RenderWindow& window, GameData& data) {
-
+    int ShowQuest = false;
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
 
@@ -54,17 +54,22 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     txtLabor1.setPosition(845.f - txtLabor1.getGlobalBounds().width / 2.f, 30.f);
     txtLabor1.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtLabor2(L"Лабораторная работа №2  ", font, 18);                              // Текст лаба 1
+    sf::Text txtLabor2(L"Лабораторная работа №2  ", font, 18);                              // Текст лаба 2
     txtLabor2.setPosition(845.f - txtLabor2.getGlobalBounds().width / 2.f,115.f);
     txtLabor2.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtLabor3(L"Лабораторная работа №3  ", font, 18);                              // Текст лаба 1
+    sf::Text txtLabor3(L"Лабораторная работа №3  ", font, 18);                              // Текст лаба 3
     txtLabor3.setPosition(845.f - txtLabor3.getGlobalBounds().width / 2.f, 195.f);
     txtLabor3.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtLabor4(L"Лабораторная работа №4  ", font, 18);                              // Текст лаба 1
+    sf::Text txtLabor4(L"Лабораторная работа №4  ", font, 18);                              // Текст лаба 4
     txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
     txtLabor4.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text Quest(L"Вопрос 1 ", font, 18);                              // Текст вопрос 1
+    Quest.setPosition(845.f - Quest.getGlobalBounds().width / 2.f, 475.f);
+    Quest.setFillColor(sf::Color(255, 140, 35));
+
 
     std::vector<FloatingText> floatingTexts;
     sf::Clock deltaClock;
@@ -83,7 +88,9 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
             }
             if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
                 if (btnClick.getGlobalBounds().contains(cursorPosition)) {
-                    data.ClickCounterOPI += 1;
+                    if (data.ClickCounterOPI < 100) {               //  Ограничение на счетчик
+                        data.ClickCounterOPI += 1;
+                    }
                 }
                 FloatingText ft; //Всплывающий текст при нажатии на кликер
                 ft.text.setFont(font);
@@ -114,7 +121,37 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 i++;
             }
         }
-
+        //Добавление обводки элементов
+        if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
+            btnLab1.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab1.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab2.getGlobalBounds().contains(cursorPosition)) {
+            btnLab2.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab2.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab3.getGlobalBounds().contains(cursorPosition)) {
+            btnLab3.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab3.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab4.getGlobalBounds().contains(cursorPosition)) {
+            btnLab4.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab4.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnClick.getGlobalBounds().contains(cursorPosition)) {
+            btnClick.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnClick.setOutlineColor(sf::Color(70, 185, 135));
+        }
         // Загрузка новых элементов
         txtCounter.setString(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterOPI) + L"%");
         
@@ -131,6 +168,18 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
+
+        //Отображение вопроса к первой лабораторной///////
+        if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {       //при нажатии левой кнопкой 
+                if(btnLab1.getGlobalBounds().contains(cursorPosition)){                                         //при наведении на кнопку
+                    if (data.ClickCounterOPI == 10) {                                                           // необходимое кол-во кликов
+                        ShowQuest = true;
+                    }
+                }
+        }
+        if (ShowQuest) {
+            window.draw(Quest);
+        }
         window.display();
     }
 }
