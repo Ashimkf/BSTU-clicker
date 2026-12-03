@@ -1,6 +1,6 @@
 #include "moduls.h"
 void runOPI(sf::RenderWindow& window, GameData& data) {
-    int ShowQuest = false;
+    bool ShowQuest = false;
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
 
@@ -37,6 +37,12 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     btnLab4.setOutlineThickness(3.f);
     btnLab4.setOutlineColor(sf::Color(70, 185, 135));
 
+    sf::RectangleShape btnQuest(sf::Vector2f(300.f, 500.f));
+    btnQuest.setPosition(502.f - btnQuest.getGlobalBounds().width / 2.f, 252.f);      //  Кнопка лаб 4
+    btnQuest.setFillColor(sf::Color(28, 115, 82));
+    btnQuest.setOutlineThickness(3.f);
+    btnQuest.setOutlineColor(sf::Color(70, 185, 135));
+
     //Загрузка шрифтов
     sf::Font font;
     font.loadFromFile("Montserrat.ttf");
@@ -66,11 +72,6 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
     txtLabor4.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text Quest(L"Вопрос 1 ", font, 18);                              // Текст вопрос 1
-    Quest.setPosition(845.f - Quest.getGlobalBounds().width / 2.f, 475.f);
-    Quest.setFillColor(sf::Color(255, 140, 35));
-
-
     std::vector<FloatingText> floatingTexts;
     sf::Clock deltaClock;
 
@@ -90,6 +91,11 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 if (btnClick.getGlobalBounds().contains(cursorPosition)) {
                     if (data.ClickCounterOPI < 100) {               //  Ограничение на счетчик
                         data.ClickCounterOPI += 1;
+                    }
+                }
+                if (btnLab1.getGlobalBounds().contains(cursorPosition)) {                                         //при наведении на кнопку
+                    if (data.ClickCounterOPI == 100) {                                                           // необходимое кол-во кликов
+                        ShowQuest = true;
                     }
                 }
                 FloatingText ft; //Всплывающий текст при нажатии на кликер
@@ -154,7 +160,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
         }
         // Загрузка новых элементов
         txtCounter.setString(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterOPI) + L"%");
-        
+    
         window.clear(sf::Color(16, 26, 24));
         window.draw(btnClick);
         window.draw(btnLab1);
@@ -168,18 +174,12 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
-
-        //Отображение вопроса к первой лабораторной///////
-        if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {       //при нажатии левой кнопкой 
-                if(btnLab1.getGlobalBounds().contains(cursorPosition)){                                         //при наведении на кнопку
-                    if (data.ClickCounterOPI == 10) {                                                           // необходимое кол-во кликов
-                        ShowQuest = true;
-                    }
-                }
-        }
         if (ShowQuest) {
-            window.draw(Quest);
+            window.draw(btnQuest);
         }
+        //Отображение вопроса к первой лабораторной///////
+        
+        
         window.display();
     }
 }

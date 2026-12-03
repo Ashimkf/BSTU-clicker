@@ -1,6 +1,6 @@
 #include "moduls.h"
 void runALOWS(sf::RenderWindow& window, GameData& data) {
-
+    bool ShowQuest = false;
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
 
@@ -37,6 +37,12 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     btnLab4.setOutlineThickness(3.f);
     btnLab4.setOutlineColor(sf::Color(70, 185, 135));
 
+    sf::RectangleShape btnQuest(sf::Vector2f(320.f, 160.f));
+    btnQuest.setPosition(500.f - btnQuest.getGlobalBounds().width / 2.f, 160.f);    
+    btnQuest.setFillColor(sf::Color(28, 115, 82));
+    btnQuest.setOutlineThickness(3.f);
+    btnQuest.setOutlineColor(sf::Color(70, 185, 135));
+
     //Загрузка шрифтов
     sf::Font font;
     font.loadFromFile("Montserrat.ttf");
@@ -66,6 +72,30 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     txtCounter.setPosition(500.f - txtCounter.getGlobalBounds().width / 2.f, 60.f);
     txtCounter.setFillColor(sf::Color(255, 140, 35));
 
+    sf::Text txtQuest1(L"----Первый вопроc----", font, 20);                              
+    txtQuest1.setPosition(500.f - txtQuest1.getGlobalBounds().width / 2.f, 160.f);
+    txtQuest1.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtQuestQ(L" \t\t\t Переведите 9 в \n двоичную систему счисления", font, 18);
+    txtQuestQ.setPosition(500.f - txtQuestQ.getGlobalBounds().width / 2.f, 185.f);
+    txtQuestQ.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtQuestQ1(L"1. 1010", font, 16);
+    txtQuestQ1.setPosition(500.f - txtQuestQ1.getGlobalBounds().width / 2.f, 230.f);
+    txtQuestQ1.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtQuestQ2(L"2. 1011", font, 16);
+    txtQuestQ2.setPosition(500.f - txtQuestQ2.getGlobalBounds().width / 2.f, 250.f);
+    txtQuestQ2.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtQuestQ3(L"3. 1001", font, 16);
+    txtQuestQ3.setPosition(500.f - txtQuestQ3.getGlobalBounds().width / 2.f, 270.f);
+    txtQuestQ3.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtQuestQ4(L"4. 0111", font, 16);
+    txtQuestQ4.setPosition(500.f - txtQuestQ4.getGlobalBounds().width / 2.f, 290.f);
+    txtQuestQ4.setFillColor(sf::Color(255, 140, 35));
+
     std::vector<FloatingText> floatingTexts;
     sf::Clock deltaClock;
     
@@ -83,7 +113,14 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
             }
             if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
                 if (btnClick.getGlobalBounds().contains(cursorPosition)) {
-                    data.ClickCounterAlows += 1;
+                    if (data.ClickCounterAlows < 100) {               //  Ограничение на счетчик
+                        data.ClickCounterAlows += 10;
+                    }
+                }
+                if (btnLab1.getGlobalBounds().contains(cursorPosition)) {                                         //при наведении на кнопку
+                    if (data.ClickCounterAlows == 100) {                                                           // необходимое кол-во кликов
+                        ShowQuest = true;
+                    }
                 }
                 FloatingText ft; //Всплывающий текст при нажатии на кликер
                 ft.text.setFont(font);
@@ -98,6 +135,13 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
             }
             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                 return;
+            }
+            if (ShowQuest) {
+                if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Num3) {
+                    ShowQuest = false;
+                    
+                    window.clear();
+                }
             }
         }
 
@@ -114,7 +158,36 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 i++;
             }
         }
-
+        if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
+            btnLab1.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab1.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab2.getGlobalBounds().contains(cursorPosition)) {
+            btnLab2.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab2.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab3.getGlobalBounds().contains(cursorPosition)) {
+            btnLab3.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab3.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnLab4.getGlobalBounds().contains(cursorPosition)) {
+            btnLab4.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnLab4.setOutlineColor(sf::Color(70, 185, 135));
+        }
+        if (btnClick.getGlobalBounds().contains(cursorPosition)) {
+            btnClick.setOutlineColor(sf::Color(255, 140, 35));
+        }
+        else {
+            btnClick.setOutlineColor(sf::Color(70, 185, 135));
+        }
         // Загрузка новых элементов
         txtCounter.setString(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterAlows) + L"%");
 
@@ -131,7 +204,16 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
-
+        if (ShowQuest) {
+            window.draw(btnQuest);
+            window.draw(txtQuest1);
+            window.draw(txtQuestQ);
+            window.draw(txtQuestQ1);
+            window.draw(txtQuestQ2);
+            window.draw(txtQuestQ3);
+            window.draw(txtQuestQ4);
+            
+        }
         window.display();
     }
 }
