@@ -65,6 +65,10 @@ int main() {
 	txtOAIP.setPosition(500.f - txtOAIP.getGlobalBounds().width / 2.f, 620.f);
 	txtOAIP.setFillColor(sf::Color(255, 140, 35));
 
+	sf::Text txtLINAL(L"LINAl", font, 30);
+	txtLINAL.setPosition(500.f - txtLINAL.getGlobalBounds().width / 2.f, 540.f);
+	txtLINAL.setFillColor(sf::Color(255, 140, 35));
+
 	//Главный цикл
 	while (window.isOpen()) {
 		sf::Event event;
@@ -87,6 +91,9 @@ int main() {
 				}
 				if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
 					runOAIP(window, data);
+				}
+				if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
+					runLINAL(window, data);
 				}
 			}
 		}
@@ -135,6 +142,7 @@ int main() {
 		window.draw(txtBSTU);
 		window.draw(txtKAR);
 		window.draw(txtALOWS);
+		window.draw(txtLINAL);
 
 		window.display();
 	}
